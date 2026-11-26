@@ -6,7 +6,7 @@ public class Main {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
 		boolean flag = true;
-		Country[] list = new Country[1];
+		Country[] list = new Country[5];
 		int stk = 0;
 		while (flag) {
 			try {
