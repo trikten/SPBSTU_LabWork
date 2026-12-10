@@ -15,15 +15,15 @@ public class Main {
 				System.out.println("3. Exit");
 				// Menu selection
 				int choice;
-				while (true) {
-					// isEmpty test
+				while (true) {// isEmpty test
+					
 					String input = sc.nextLine().trim();
 					if (input.isEmpty()) {
 						System.out.println("Введите 1, 2 или 3");
 						continue;
 					}
-					// isGibberish test
-					try {
+					
+					try {// isGibberish test
 						choice = Integer.parseInt(input);
 						break;
 					} catch (NumberFormatException e) {
