@@ -4,12 +4,12 @@ import java.util.Scanner;
 public class Main {
 	
 	public static void main(String[] args) {
-		
+		final int arraySize = 1;
 		Menu mainMenu = new Menu();
 		Create l1 = new Create();
 		Exit cycle = new Exit();
 		Scanner sc = new Scanner(System.in);
-		Country[] vault = new Country[5];
+		Country[] vault = new Country[arraySize];
 		int vaultStack = 0;
 		
 		while(cycle.getRunning()) {//Main cycle
@@ -20,17 +20,27 @@ public class Main {
 				
 			String inValue = sc.nextLine().trim();
 			
+			
 			if(inValue.trim().isEmpty()) {
 				System.out.println("Ввод не может быть пустым!");
 			} else {
 				try {
+					
 					int x = Integer.parseInt(inValue);
-					menuChoice = x;
+					if(x==1 && vaultStack==arraySize) { 
+						System.out.println("Храниище объектов заполнено!");
+						continue;
+					} else {
+						menuChoice = x;
+
+					}
 				} catch (NumberFormatException e) {
 					System.out.println("Указать можно только 1, 2 или 3!");
 					continue;
 			}
 			}
+			
+			
 			
 			
 			switch(menuChoice) {
@@ -128,6 +138,7 @@ public class Main {
 										Country basic = new Country(name, area, population);
 										vault[vaultStack] = basic;
 										vaultStack++;
+										System.out.println("Страна "+name+" успешно создана!");
 										i = l1.getLab1Menu().length + 1;
 									}
 									}
@@ -176,6 +187,7 @@ public class Main {
 								Country extended = new Country(name, area, population, capitalName, capitalPopulation);
 								vault[vaultStack] = extended;
 								vaultStack++;
+								System.out.println("Страна "+name+" успешно создана!");
 								i++;
 							} catch (NumberFormatException e) {
 								System.out.println("Недопустимый формат ввода!");
@@ -186,6 +198,8 @@ public class Main {
 
 						}
 					}
+					
+					
 					break;
 				} //Option 1 border
 			
