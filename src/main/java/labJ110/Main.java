@@ -187,7 +187,7 @@ public class Main {
 						}
 					}
 					break;
-				} //option 1 border
+				} //Option 1 border
 			
 			
 			
