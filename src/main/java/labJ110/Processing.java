@@ -1,8 +1,6 @@
 package labJ110;
 
-public abstract class Processing {
-	
-}
+abstract class Processing {}
 
 class Menu extends Processing {
 	
@@ -12,7 +10,6 @@ class Menu extends Processing {
 		return mainMenu[0];
 	}
 }
-
 
 
 class Create extends Processing {

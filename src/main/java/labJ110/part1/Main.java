@@ -1,203 +1,241 @@
 package labJ110.part1;
+
+import labJ110.ExitUtil;
 import java.util.Scanner;
-import java.util.InputMismatchException;
+
 public class Main {
 
 	public static void main(String[] args) {
+		final int arraySize = 1;
+		Menu mainMenu = new Menu();
+		Create l1 = new Create();
+		Exit cycle = new Exit();
 		Scanner sc = new Scanner(System.in);
-		boolean flag = true;
-		Country[] list = new Country[5];
-		int stk = 0;
-		while (flag) {
-			try {
-				System.out.println("1. Create");
-				System.out.println("2. Print");
-				System.out.println("3. Exit");
-				// Menu selection
-				int choice;
-				while (true) {// isEmpty test
+		Country[] vault = new Country[arraySize];
+		int vaultStack = 0;
+		
+		while(cycle.getRunning()) {//Main cycle
+			
+			System.out.println(mainMenu.getMainMenu());
+			
+			int menuChoice = 0;
+				
+			String inValue = sc.nextLine().trim();
+			
+			
+			if(inValue.trim().isEmpty()) {
+				System.out.println("Ввод не может быть пустым!");
+			} else {
+				try {
 					
-					String input = sc.nextLine().trim();
-					if (input.isEmpty()) {
-						System.out.println("Введите 1, 2 или 3");
+					int x = Integer.parseInt(inValue);
+					if(x==1 && vaultStack==arraySize) { 
+						System.out.println("Храниище объектов заполнено!");
 						continue;
-					}
-					
-					try {// isGibberish test
-						choice = Integer.parseInt(input);
-						break;
-					} catch (NumberFormatException e) {
-						System.out.println("Повторите ввод!");
-					}
-				}
+					} else {
+						menuChoice = x;
 
-				switch (choice) {
-				// Case 1 - Object creation
-				case 1 -> {
-					// ---Basic country variables---
-					String name = null;
-					double area = 1;
-					long population = 1;
-					// ---Set name---
-					while (true) {
-						int check;
-						System.out.println("Введите название страны: ");
-						String testName = sc.nextLine().trim();
-						try {
-							Country test = new Country(testName, area, population);
-							// ---ifNumber test---
+					}
+				} catch (NumberFormatException e) {
+					System.out.println("Указать можно только 1, 2 или 3!");
+					continue;
+			}
+			}
+			
+			
+			
+			
+			switch(menuChoice) {
+			case 1-> 
+			{
+				 String capitalName = null; 
+				 String name = null;
+				 double area = 0;
+				 long population = 0;
+				 long capitalPopulation = 0;
+				
+					for (int i = 0; i < l1.getLab1Menu().length;) {
+
+						switch (i) {
+
+						case 0 -> { // Assigning country name
+
+							System.out.println(l1.getLab1MenuItem(i));
+							String input = sc.nextLine();
+
+							if (input.isEmpty()) {
+								System.out.println("Ввод не может быть пустым!");
+								continue;
+							}
+
 							try {
-								check = Integer.parseInt(testName);
-								System.out.println("Цифра/Число не могут быть названием");
+								Integer.parseInt(input);
+								System.out.println("Недопустимый формат ввода!");
 								continue;
 							} catch (NumberFormatException e) {
-								name = testName.toUpperCase();
-								break;
+								name = input.toUpperCase();
+								i++;
 							}
-						} catch (IllegalArgumentException e) {
-						}
-					}
-					// ---Set area---
-					while (true) {
-						System.out.println("Введите площадь (км²): ");
-						// isEmpty test
-						String input = sc.nextLine().trim();
-						if (input.isEmpty()) {
-							System.out.println("Площадь не может быть пустой!");
-							continue;
-						}
-						// isGibberish test + class exceptions
-						try {
-							area = Double.parseDouble(input);
-							try {
-								Country test = new Country(name, area, population);
-								break;
-							} catch (IllegalArgumentException e) {
-							}
-						} catch (NumberFormatException e) {
-							System.out.println("Площадь указывается числом!");
-						}
-					}
-					// ---Set population---
-					while (true) {
-						System.out.println("Введите население: ");
-						// isEmpty test
-						String input = sc.nextLine().trim();
-						if (input.isEmpty()) {
-							System.out.println("Население не может быть пустым!");
-							continue;
-						}
-						// isGibberish test + class exceptions
-						try {
-							population = Long.parseLong(input);
-							try {
-								Country test = new Country(name, area, population);
-								break;
-							} catch (IllegalArgumentException e) {
-							}
-						} catch (NumberFormatException e) {
-							System.out.println("Население указывается числом!");
-						}
-					}
-					// ---Extending Object---
-					System.out.println("Есть ли столица? (y/n):");
-					String ifCapital;
-					while (true) {
-						// isEmpty test
-						String input = sc.nextLine().trim().toLowerCase();
-						if (input.isEmpty()) {
-							System.out.println("Введите y или n");
-							continue;
-						}
-						// ifYorN test
-						if (input.equals("y") || input.equals("n")) {
-							ifCapital = input;
-							break;
-						} else {
-							System.out.println("Недопустимый ввод! Повторите попытку");
-						}
-					}
 
-					switch (ifCapital) {
-					// ---Basic country creation---
-					case "n": {
-						Country basic = new Country(name, area, population);
-						list[stk] = basic;
-						stk++;
-						System.out.println("Страна добавлена:" + "[" + name + "]");
-						break;
-					}
-					case "y": {
-						// ---Set capital name---
-						String capitalName = " ";
-						long capitalPopulation = 1;
-						while (true) {
-							int check;
-							System.out.println("Введите название столицы: ");
-							// ---isEmpty test---
-							String input = sc.nextLine().trim();
+						}
+
+						case 1 -> { // Assigning country area
+
+							System.out.println(l1.getLab1MenuItem(i));
+							String input = sc.nextLine();
+
 							if (input.isEmpty()) {
-								System.out.println("Название столицы не может быть пустым!");
+								System.out.println("Ввод не может быть пустым!");
 								continue;
 							}
-							// ---ifNumber test---
+
 							try {
-								Country test = new Country(name, area, population, capitalName, capitalPopulation);
-								try {
-									check = Integer.parseInt(input);
-									System.out.println("Цифра/Число не могут быть названием");
-									continue;
-								} catch (NumberFormatException e) {
-									capitalName = input.toUpperCase();
+								area = Double.parseDouble(input);
+								i++;
+							} catch (NumberFormatException e) {
+								System.out.println("Недопустимый формат ввода!");
+								continue;
+							}
+
+						}
+						case 2 -> { // Assigning country population
+
+							System.out.println(l1.getLab1MenuItem(i));
+							String input = sc.nextLine();
+
+							if (input.isEmpty()) {
+								System.out.println("Ввод не может быть пустым!");
+								continue;
+							}
+
+							try {
+								population = Long.parseLong(input);
+								i++;
+							} catch (NumberFormatException e) {
+								System.out.println("Недопустимый формат ввода!");
+								continue;
+							}
+
+						}
+
+						case 3 -> { // To continue selection
+
+							System.out.println(l1.getLab1MenuItem(i));
+
+							String input = sc.nextLine().trim().toLowerCase();
+
+							if (input.isEmpty()) {
+								System.out.println("Ввод не может быть пустым!");
+								continue;
+							} else {
+
+								while (l1.getChoiceOfTwo(input)) {
+
+									switch (input) {
+									case "y": {
+										i++;
+										break;
+									}
+									case "n": {
+										Country basic = new Country(name, area, population);
+										vault[vaultStack] = basic;
+										vaultStack++;
+										System.out.println("Страна "+name+" успешно создана!");
+										i = l1.getLab1Menu().length + 1;
+									}
+									}
 									break;
 								}
-							} catch (IllegalArgumentException e) {
+
+								if (!l1.getChoiceOfTwo(input)) {
+									System.out.println("Недопустимый ввод! Только y или n допустимы");
+								}
+
 							}
+
 						}
-						while (true) {
-							System.out.println("Введите население столицы: ");
-							String input = sc.nextLine().trim();
-							// isEmpty test
+
+						case 4 -> { //Assigning capital name
+
+							System.out.println(l1.getLab1MenuItem(i));
+							String input = sc.nextLine();
 							if (input.isEmpty()) {
-								System.out.println("Население столицы не может быть пустым!");
+								System.out.println("Ввод не может быть пустым!");
 								continue;
 							}
-							// isGibberish test + class exceptions
+
+							try {
+								Integer.parseInt(input);
+								System.out.println("Недопустимый формат ввода!");
+								continue;
+							} catch (NumberFormatException e) {
+								capitalName = input.toUpperCase();
+								i++;
+							}
+						}
+
+						case 5 -> { //Assigning capital population
+
+							System.out.println(l1.getLab1MenuItem(i));
+							String input = sc.nextLine();
+
+							if (input.isEmpty()) {
+								System.out.println("Ввод не может быть пустым!");
+								continue;
+							}
+
 							try {
 								capitalPopulation = Long.parseLong(input);
-								try {
-									Country test = new Country(name, area, population, capitalName, capitalPopulation);
-									break;
-								} catch (IllegalArgumentException e) {
-								}
+								Country extended = new Country(name, area, population, capitalName, capitalPopulation);
+								vault[vaultStack] = extended;
+								vaultStack++;
+								System.out.println("Страна "+name+" успешно создана!");
+								i++;
 							} catch (NumberFormatException e) {
-								System.out.println("Население столицы указывается числом!");
+								System.out.println("Недопустимый формат ввода!");
+								continue;
 							}
+
 						}
-						// ---Extended country creation---
-						Country extended = new Country(name, area, population, capitalName, capitalPopulation);
-						list[stk] = extended;
-						stk++;
-						System.out.println("Страна добавлена:" + "[" + name + "]");
-						break;
+
+						}
 					}
-					}
+					
+					
+					break;
+				} //Option 1 border
+			
+			
+			
+			case 2-> {
+				
+				for(int count = 0; count<vaultStack;count++) {
+					System.out.println(vault[count]);
 				}
-				case 2 -> {
-					printAll(list);
-				}
-				case 3 -> flag = false;
-				}
-			} catch (ArrayIndexOutOfBoundsException e) {
-				System.out.println("Стек объектов переполнен! Создание невозможно");
-				continue;
 			}
+			
+			
+			
+			
+			case 3-> cycle.shutdown();
+			}
+			
 		}
-	}
-	public static void printAll(Country list[]) {
-		for (Country Countries : list) {
-			if(Countries == null) {}
-			else {System.out.println(Countries);}
-		}
+		
+	
 	}
 }
+
+class Exit implements ExitUtil {
+	
+	boolean running = true;
+	
+	public boolean getRunning() {
+		return running;
+	}
+	
+	public boolean shutdown () {
+		return running = false;
+	}
+}
+
