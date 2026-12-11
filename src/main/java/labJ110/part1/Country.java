@@ -23,6 +23,15 @@ public class Country {
 	}
 	
 	
+	public double getPopulationDensity() {
+		
+		if(population<=0 ||area<=0) {
+			throw new IllegalStateException("Невозможно вычислить плотность: некорректные данные");
+		} else {
+			return population/area; 
+		}
+	}
+	
 	public String getName() {
 		return name;
 	}

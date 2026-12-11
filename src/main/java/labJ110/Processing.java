@@ -1,8 +1,6 @@
 package labJ110;
 
-public abstract class Processing {
-	
-}
+public abstract class Processing {}
 
 class Menu extends Processing {
 	
@@ -46,6 +44,17 @@ class Create extends Processing {
 }
 
 class Print extends Processing {
+	private String[] lab1Print = 
+		{
+				"1. Вывести все страны",
+				"2. Вывести плотность населения"
+		};
+	
+	public void getLab1Print() {
+		for (int num = 0; num < lab1Print.length; num++) {
+			System.out.println(lab1Print[num]);
+		}
+	}
 	
 }
 

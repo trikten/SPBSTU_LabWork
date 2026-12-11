@@ -7,6 +7,7 @@ public class Main {
 		final int arraySize = 1;
 		Menu mainMenu = new Menu();
 		Create l1 = new Create();
+		Print p1 = new Print();
 		Exit cycle = new Exit();
 		Scanner sc = new Scanner(System.in);
 		Country[] vault = new Country[arraySize];
@@ -32,7 +33,6 @@ public class Main {
 						continue;
 					} else {
 						menuChoice = x;
-
 					}
 				} catch (NumberFormatException e) {
 					System.out.println("Указать можно только 1, 2 или 3!");
@@ -198,8 +198,6 @@ public class Main {
 
 						}
 					}
-					
-					
 					break;
 				} //Option 1 border
 			
@@ -207,9 +205,46 @@ public class Main {
 			
 			case 2-> {
 				
-				for(int count = 0; count<vaultStack;count++) {
-					System.out.println(vault[count]);
+				
+				boolean active = true;
+				while(active) {
+					
+					p1.getLab1Print();
+					int menuChoice2 = 0;
+					String inValue2 = sc.nextLine().trim();
+					
+					if(inValue2.trim().isEmpty()) {
+						System.out.println("Ввод не может быть пустым!");
+					} else {
+						try {
+							menuChoice2 = Integer.parseInt(inValue2);
+						} catch (NumberFormatException e) {
+							System.out.println("Указать можно только 1, 2!");
+							continue;
+					}
+					}
+					
+					
+					switch(menuChoice2) {
+					
+					case 1-> {
+						
+						if(vaultStack==0) {
+							System.out.println("Ни одной страны не было создано!");
+						} else {
+							for(int count = 0; count<vaultStack;count++) {
+								System.out.println(vault[count]);
+							}
+						}
+						break;
+					} 
+					case 2-> {}
+					} 
+					active = false;
 				}
+				
+				
+				
 			}
 			
 			
