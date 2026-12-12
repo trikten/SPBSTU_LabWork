@@ -84,10 +84,10 @@ public class Country {
 	public String toString() {
 		if(capitalName!=null & capitalPopulation>0) 
 		{
-			String text = "["+name+"]: "+area+" км², "+"население: "+""+population+" человек\n"
-					+"Столица: "+capitalName+", "+"население: "+capitalPopulation+" человек";
+			String text = "["+name+"]: "+area+" км², "+"население: "+""+population+" ч.\n"
+					+"Столица: "+capitalName+", "+"население: "+capitalPopulation+" ч.";
 			return text;
-		} else return "["+name+"]: "+area+" км², "+"население: "+population+" человек";
+		} else return "["+name+"]: "+area+" км², "+"население: "+population+" ч.";
 		
 	} 
 }

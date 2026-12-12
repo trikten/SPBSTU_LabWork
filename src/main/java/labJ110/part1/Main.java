@@ -1,6 +1,9 @@
 package labJ110.part1;
 
+import labJ110.CreateUtil;
 import labJ110.ExitUtil;
+import labJ110.MainMenu;
+
 import java.util.Scanner;
 
 public class Main {
@@ -234,8 +237,45 @@ class Exit implements ExitUtil {
 		return running;
 	}
 	
-	public boolean shutdown () {
+	public boolean shutdown() {
 		return running = false;
 	}
 }
 
+class Create implements CreateUtil {
+	private String[] lab1Menu = 
+		{
+			"Введите название страны:",
+			"Введите площадь (км²):",
+			"Введите население:",
+			"Есть ли столица? (y/n):",
+			"Введите название столицы:",
+			"Введите население столицы:"
+		};
+	public String getLab1MenuItem(int item) {
+		return lab1Menu[item];
+	}
+	
+	
+	public String[] getLab1Menu() {
+		return lab1Menu;
+	}
+	
+
+	public boolean getChoiceOfTwo (String inValue) {
+		
+		if(inValue.equals("y")||inValue.equals("n")) {
+			return true;
+		}
+		return false;
+	}
+	
+}
+
+class Menu implements MainMenu {
+	private String[] mainMenu = {"1. Create\n2. Print\n3. Exit"};
+	
+	public String getMainMenu() {
+		return mainMenu[0];
+	}
+}
