@@ -31,6 +31,9 @@ public class Main {
 				 double area = 0;
 				 long population = 0;
 				 long capitalPopulation = 0;
+				 InputValidation stringValidation;
+				 InputValidation numberValidation;
+				 
 				
 					for (int i = 0; i < l1.getLab1Menu().length;) {
 
@@ -39,22 +42,16 @@ public class Main {
 						case 0 -> { // Assigning country name
 
 							System.out.println(l1.getLab1MenuItem(i));
-							String input = sc.nextLine();
-
-							if (input.isEmpty()) {
-								System.out.println("Ввод не может быть пустым!");
+							String input = sc.nextLine().trim();
+							stringValidation = new InputValidation(input);
+							
+							if(stringValidation.stringValidation().equals("none")) {
 								continue;
-							}
-
-							try {
-								Integer.parseInt(input);
-								System.out.println("Недопустимый формат ввода!");
-								continue;
-							} catch (NumberFormatException e) {
-								name = input.toUpperCase();
+							} else {
+								name = stringValidation.stringValidation();
 								i++;
 							}
-
+							
 						}
 
 						case 1 -> { // Assigning country area
@@ -175,11 +172,8 @@ public class Main {
 							}
 
 						}
-
 						}
 					}
-					
-					
 					break;
 				} //Option 1 border
 			
