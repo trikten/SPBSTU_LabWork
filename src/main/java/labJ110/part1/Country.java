@@ -22,7 +22,11 @@ public class Country {
 		setCapital(null, 0);
 	}
 	
-	
+	public double getPopulationDensity() {
+		if (getArea() <= 0 || getPopulation() <= 0) {
+			throw new IllegalStateException("Невозможно вычислить плотность: некорректные данные");
+		} else return getPopulation()/getArea();
+	}
 	public String getName() {
 		return name;
 	}
@@ -67,7 +71,7 @@ public class Country {
 			this.capitalName = null;
 			this.capitalPopulation = 0;
 		} else {
-			String validate = (capitalPopulation<0) ? "less":"greater"; //Check if <0
+			String validate = (capitalPopulation<0) ? "less":"greater";
 			switch(validate) {
 			case "less": throw new IllegalArgumentException("Население не может быть отрицательным!");
 			case "greater": 

@@ -1,15 +1,14 @@
 package labJ110.part1;
-
 import labJ110.CreateUtil;
 import labJ110.ExitUtil;
 import labJ110.MainMenu;
-
 import java.util.Scanner;
+import labJ110.InputValidation;
 
 public class Main {
 
 	public static void main(String[] args) {
-		final int arraySize = 1;
+		final int arraySize = 2;
 		Menu mainMenu = new Menu();
 		Create l1 = new Create();
 		Exit cycle = new Exit();
@@ -20,35 +19,11 @@ public class Main {
 		while(cycle.getRunning()) {//Main cycle
 			
 			System.out.println(mainMenu.getMainMenu());
-			
-			int menuChoice = 0;
-				
 			String inValue = sc.nextLine().trim();
+			InputValidation menuChoice = new InputValidation(inValue,3);
 			
 			
-			if(inValue.trim().isEmpty()) {
-				System.out.println("Ввод не может быть пустым!");
-			} else {
-				try {
-					
-					int x = Integer.parseInt(inValue);
-					if(x==1 && vaultStack==arraySize) { 
-						System.out.println("Храниище объектов заполнено!");
-						continue;
-					} else {
-						menuChoice = x;
-
-					}
-				} catch (NumberFormatException e) {
-					System.out.println("Указать можно только 1, 2 или 3!");
-					continue;
-			}
-			}
-			
-			
-			
-			
-			switch(menuChoice) {
+			switch(menuChoice.menuValidation()) {
 			case 1-> 
 			{
 				 String capitalName = null; 
@@ -212,9 +187,81 @@ public class Main {
 			
 			case 2-> {
 				
-				for(int count = 0; count<vaultStack;count++) {
-					System.out.println(vault[count]);
+				Exit printCycle = new Exit();
+				
+				while(printCycle.getRunning()) {
+					
+					System.out.println(mainMenu.getPrintMenu());
+					int printChoice = 0;
+					String inPrint = sc.nextLine().trim();
+					
+					
+					if(inPrint .trim().isEmpty()) {
+						System.out.println("Ввод не может быть пустым!");
+					} else {
+						try {
+							
+							int x = Integer.parseInt(inPrint );
+							if(vaultStack==0) { 
+								System.out.println("Ни одного объекта не создано!");
+								printCycle.shutdown();
+							} else {
+								printChoice = x;
+
+							}
+						} catch (NumberFormatException e) {
+							System.out.println("Указать можно только 1, 2 или 3!");
+							continue;
+					}
+					}
+					
+					switch(printChoice) {
+					case 1-> {
+						for(int count = 0; count<vaultStack;count++) {
+						System.out.println(vault[count]);
+						printCycle.shutdown();
+						}
+					}
+					case  2-> {
+						
+						System.out.println("Выберите страну: ");
+						for(int count = 0; count<vaultStack;count++) {
+							Country display = vault[count];
+							System.out.println(1+count+". "+display.getName());
+							}
+						
+						inPrint = sc.nextLine().trim();
+						
+						if(inPrint .trim().isEmpty()) {
+							System.out.println("Ввод не может быть пустым!");
+						} else {
+							try {
+								
+								int x = Integer.parseInt(inPrint );
+								if(vaultStack==0) { 
+									System.out.println("Ни одного объекта не создано!");
+									printCycle.shutdown();
+								} else {
+									printChoice = x;
+
+								}
+							} catch (NumberFormatException e) {
+								System.out.println("Указать можно только 1, 2 или 3!");
+								continue;
+						}
+						}
+						
+						
+						
+					}
+					
+					
+					
+					
+					}
 				}
+				
+				
 			}
 			
 			
@@ -231,7 +278,7 @@ public class Main {
 
 class Exit implements ExitUtil {
 	
-	boolean running = true;
+	private boolean running = true;
 	
 	public boolean getRunning() {
 		return running;
@@ -273,9 +320,13 @@ class Create implements CreateUtil {
 }
 
 class Menu implements MainMenu {
-	private String[] mainMenu = {"1. Create\n2. Print\n3. Exit"};
-	
+	private String[] mainMenu = {"1. Create\n2. Print\n3. Exit","1. Печатать всё\n2. Печать плотности населения"};
 	public String getMainMenu() {
 		return mainMenu[0];
 	}
+	public String getPrintMenu() {
+		return mainMenu[1];
+	}
+	
+	
 }
