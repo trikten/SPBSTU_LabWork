@@ -22,16 +22,6 @@ public class Country {
 		setCapital(null, 0);
 	}
 	
-	
-	public double getPopulationDensity() {
-		
-		if(population<=0 ||area<=0) {
-			throw new IllegalStateException("Невозможно вычислить плотность: некорректные данные");
-		} else {
-			return population/area; 
-		}
-	}
-	
 	public String getName() {
 		return name;
 	}
@@ -76,7 +66,7 @@ public class Country {
 			this.capitalName = null;
 			this.capitalPopulation = 0;
 		} else {
-			String validate = (capitalPopulation<0) ? "less":"greater"; //Check if <0
+			String validate = (capitalPopulation<0) ? "less":"greater";
 			switch(validate) {
 			case "less": throw new IllegalArgumentException("Население не может быть отрицательным!");
 			case "greater": 
@@ -93,10 +83,10 @@ public class Country {
 	public String toString() {
 		if(capitalName!=null & capitalPopulation>0) 
 		{
-			String text = "["+name+"]: "+area+" км², "+"население: "+""+population+" человек\n"
-					+"Столица: "+capitalName+", "+"население: "+capitalPopulation+" человек";
+			String text = "["+name+"]: "+area+" км², "+"население: "+""+population+" ч.\n"
+					+"Столица: "+capitalName+", "+"население: "+capitalPopulation+" ч.";
 			return text;
-		} else return "["+name+"]: "+area+" км², "+"население: "+population+" человек";
+		} else return "["+name+"]: "+area+" км², "+"население: "+population+" ч.";
 		
 	} 
 }
