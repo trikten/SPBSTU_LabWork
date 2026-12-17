@@ -139,23 +139,19 @@ public class Main {
 							System.out.println(l1.getLab1MenuItem(i));
 							String input = sc.nextLine();
 
-							if (input.isEmpty()) {
-								System.out.println("Ввод не может быть пустым!");
+							numberValidation = new InputValidation();
+							
+							if(numberValidation.numberValidation(input, capitalPopulation)==0) {
 								continue;
-							}
-
-							try {
-								capitalPopulation = Long.parseLong(input);
+							} else {
+								capitalPopulation = numberValidation.getLng_output();
 								Country extended = new Country(name, area, population, capitalName, capitalPopulation);
 								vault[vaultStack] = extended;
 								vaultStack++;
 								System.out.println("Страна "+name+" успешно создана!");
 								i++;
-							} catch (NumberFormatException e) {
-								System.out.println("Недопустимый формат ввода!");
-								continue;
 							}
-
+							
 						}
 						}
 					}
