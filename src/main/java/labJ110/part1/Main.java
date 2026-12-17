@@ -43,12 +43,12 @@ public class Main {
 
 							System.out.println(l1.getLab1MenuItem(i));
 							String input = sc.nextLine().trim();
-							stringValidation = new InputValidation(input);
+							stringValidation = new InputValidation();
 							
-							if(stringValidation.stringValidation().equals("none")) {
+							if(stringValidation.stringValidation(input).equals("none")) {
 								continue;
 							} else {
-								name = stringValidation.stringValidation();
+								name = stringValidation.getS_output();
 								i++;
 							}
 							
@@ -57,39 +57,29 @@ public class Main {
 						case 1 -> { // Assigning country area
 
 							System.out.println(l1.getLab1MenuItem(i));
-							String input = sc.nextLine();
-
-							if (input.isEmpty()) {
-								System.out.println("Ввод не может быть пустым!");
+							String input = sc.nextLine().trim();
+							numberValidation = new InputValidation();
+							if(numberValidation.numberValidation(input, area)==0) {
 								continue;
-							}
-
-							try {
-								area = Double.parseDouble(input);
+							} else {
+								area = numberValidation.getDbl_output();
 								i++;
-							} catch (NumberFormatException e) {
-								System.out.println("Недопустимый формат ввода!");
-								continue;
 							}
 
 						}
 						case 2 -> { // Assigning country population
 
 							System.out.println(l1.getLab1MenuItem(i));
-							String input = sc.nextLine();
-
-							if (input.isEmpty()) {
-								System.out.println("Ввод не может быть пустым!");
+							String input = sc.nextLine().trim();
+							numberValidation = new InputValidation();
+							
+							if(numberValidation.numberValidation(input, population)==0) {
 								continue;
-							}
-
-							try {
-								population = Long.parseLong(input);
+							} else {
+								population = numberValidation.getLng_output();
 								i++;
-							} catch (NumberFormatException e) {
-								System.out.println("Недопустимый формат ввода!");
-								continue;
 							}
+
 
 						}
 
@@ -133,18 +123,13 @@ public class Main {
 						case 4 -> { //Assigning capital name
 
 							System.out.println(l1.getLab1MenuItem(i));
-							String input = sc.nextLine();
-							if (input.isEmpty()) {
-								System.out.println("Ввод не может быть пустым!");
+							String input = sc.nextLine().trim();
+							stringValidation = new InputValidation();
+							
+							if(stringValidation.stringValidation(input).equals("none")) {
 								continue;
-							}
-
-							try {
-								Integer.parseInt(input);
-								System.out.println("Недопустимый формат ввода!");
-								continue;
-							} catch (NumberFormatException e) {
-								capitalName = input.toUpperCase();
+							} else {
+								capitalName = stringValidation.getS_output();
 								i++;
 							}
 						}
